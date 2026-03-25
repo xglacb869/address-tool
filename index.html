@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>全球地址测试数据生成工具 Pro</title>
+  <meta name="description" content="单文件可直接部署的网站版全球地址测试数据生成工具。生成虚构但格式合理的多地区地址、电话、姓名与公司信息，用于开发测试、表单联调、教学与演示。" />
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --bg2: #eef3f9;
+      --card: rgba(255,255,255,0.9);
+      --text: #18212f;
+      --muted: #5d6778;
+      --line: #dbe4ef;
+      --line-strong: #c7d4e5;
+      --accent: #2563eb;
+      --accent-2: #1d4ed8;
+      --green: #0f766e;
+      --green-bg: #ecfdf5;
+      --green-line: #bbf7d0;
+      --amber: #92400e;
+      --amber-bg: #fff7ed;
+      --amber-line: #fed7aa;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      --shadow-strong: 0 18px 40px rgba(15, 23, 42, 0.12);
+      --radius: 20px;
+      --radius-lg: 28px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(37,99,235,0.08), transparent 28%),
+        radial-gradient(circle at top right, rgba(16,185,129,0.05), transparent 26%),
+        linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+      min-height: 100vh;
+    }
+
+    a { color: inherit; }
+
+    .shell {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), #3b82f6 60%, #60a5fa);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      box-shadow: var(--shadow);
+      letter-spacing: 0.5px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.2;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(255,255,255,0.92), rgba(255,255,255,0.8));
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.8);
+      border-radius: 32px;
+      box-shadow: var(--shadow-strong);
+      padding: 28px;
+      margin-bottom: 18px;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -100px;
+      top: -80px;
+      width: 320px;
+      height: 320px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(37,99,235,0.12), transparent 62%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 22px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .headline {
+      margin: 0;
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+    }
+
+    .subhead {
+      margin: 14px 0 0;
+      color: var(--muted);
+      line-height: 1.85;
+      font-size: 15px;
+      max-width: 760px;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.86);
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #223045;
+    }
+
+    .hero-side {
+      display: grid;
+      gap: 12px;
+      align-content: start;
+    }
+
+    .mini-stat {
+      background: rgba(255,255,255,0.86);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .mini-stat strong {
+      display: block;
+      font-size: 24px;
+      margin-bottom: 4px;
+    }
+
+    .mini-stat span {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .safe-banner {
+      margin-top: 18px;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-line);
+      color: var(--amber);
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-size: 14px;
+      line-height: 1.85;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .panel, .result-card, .section-card {
+      background: var(--card);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.8);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+    }
+
+    .panel {
+      position: sticky;
+      top: 18px;
+      padding: 20px;
+    }
+
+    .section-card {
+      padding: 20px;
+      margin-top: 18px;
+    }
+
+    .result-card {
+      padding: 20px;
+      min-height: 620px;
+    }
+
+    .section-title {
+      margin: 0 0 14px;
+      font-size: 18px;
+      line-height: 1.2;
+    }
+
+    .section-sub {
+      margin: -4px 0 14px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    label {
+      display: block;
+      margin: 14px 0 8px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .inline-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .muted-tip {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    select, input[type="number"], input[type="text"], textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.96);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 15px;
+      outline: none;
+      transition: 0.18s ease;
+    }
+
+    select:focus, input:focus, textarea:focus {
+      border-color: #93c5fd;
+      box-shadow: 0 0 0 4px rgba(37,99,235,0.12);
+    }
+
+    .check-row {
+      display: grid;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .check {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      margin: 0;
+      font-weight: 600;
+      color: #213046;
+    }
+
+    .check input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      flex: 0 0 auto;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .btn-row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    button {
+      appearance: none;
+      border: none;
+      border-radius: 16px;
+      padding: 13px 16px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.08s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    button:hover { opacity: 0.96; }
+    button:active { transform: translateY(1px); }
+
+    .primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: white;
+      box-shadow: 0 12px 24px rgba(37,99,235,0.22);
+    }
+
+    .secondary {
+      background: rgba(255,255,255,0.9);
+      color: var(--text);
+      border: 1px solid var(--line);
+    }
+
+    .ghost {
+      background: #eef3fb;
+      color: #22324a;
+      border: 1px solid #d6e1f0;
+    }
+
+    .topline {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .badge-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .badge-ok {
+      background: var(--green-bg);
+      border: 1px solid var(--green-line);
+      color: var(--green);
+    }
+
+    .badge-soft {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e40af;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .toolbar button { padding: 10px 13px; font-size: 13px; border-radius: 12px; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stat-box {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      background: rgba(255,255,255,0.8);
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 22px;
+      margin-bottom: 6px;
+    }
+
+    .stat-box span {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .output {
+      display: grid;
+      gap: 14px;
+    }
+
+    .entry {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      background: rgba(255,255,255,0.84);
+    }
+
+    .entry-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      background: #f8fbff;
+      border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+
+    .entry-title {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      font-size: 13px;
+      font-weight: 800;
+      color: #364255;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #60a5fa, #2563eb);
+      box-shadow: 0 0 0 4px rgba(96,165,250,0.14);
+    }
+
+    .entry-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mini-btn {
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      background: white;
+      color: var(--text);
+      border: 1px solid var(--line);
+      cursor: pointer;
+    }
+
+    .entry-body {
+      padding: 0;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .field {
+      border-bottom: 1px solid var(--line);
+      padding: 14px;
+      min-height: 84px;
+    }
+
+    .field:nth-child(odd) {
+      border-right: 1px solid var(--line);
+    }
+
+    .field.wide {
+      grid-column: 1 / -1;
+    }
+
+    .field-name {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .field-value {
+      white-space: pre-wrap;
+      word-break: break-word;
+      line-height: 1.75;
+      font-size: 14px;
+    }
+
+    .empty {
+      display: grid;
+      place-items: center;
+      min-height: 380px;
+      text-align: center;
+      border: 1px dashed var(--line-strong);
+      border-radius: 22px;
+      color: var(--muted);
+      padding: 24px;
+      background: rgba(255,255,255,0.55);
+    }
+
+    .history-list, .preset-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .history-item, .preset-item {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255,255,255,0.78);
+      padding: 14px;
+    }
+
+    .history-top, .preset-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .history-time, .preset-name {
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .history-preview, .preset-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.75;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .footer {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+      text-align: center;
+      padding-bottom: 14px;
+    }
+
+    .toast-wrap {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 50;
+      display: grid;
+      gap: 10px;
+      width: min(360px, calc(100vw - 24px));
+    }
+
+    .toast {
+      background: rgba(24,33,47,0.94);
+      color: white;
+      border-radius: 16px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow-strong);
+      font-size: 14px;
+      line-height: 1.7;
+      animation: fadeInUp 0.2s ease;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 1060px) {
+      .layout { grid-template-columns: 1fr; }
+      .panel { position: static; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 720px) {
+      .shell { padding: 12px; }
+      .hero, .panel, .result-card, .section-card { padding: 16px; border-radius: 22px; }
+      .headline { font-size: 28px; }
+      .btn-row, .btn-row-3, .field-grid { grid-template-columns: 1fr; }
+      .field:nth-child(odd) { border-right: none; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .toolbar { display: grid; grid-template-columns: 1fr 1fr; }
+      .toolbar button { width: 100%; }
+    }
+
+    @media (max-width: 460px) {
+      .stats-grid, .toolbar { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo">AG</div>
+        <div>
+          <h1>全球地址测试数据生成工具 Pro</h1>
+          <p>单文件 · 可直接部署到 Netlify / GitHub Pages / Vercel / 任意静态空间</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="secondary" id="demoBtn">载入演示配置</button>
+        <button class="secondary" id="themeBtn">切换高对比模式</button>
+      </div>
+    </div>
+
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <h2 class="headline">一键生成多地区<br>虚构测试地址数据</h2>
+          <p class="subhead">
+            面向开发测试、表单联调、UI 演示、自动化测试和教学场景。支持美国、澳大利亚、香港、台湾、英国等地区，输出虚构但格式合理的地址、电话、姓名、公司与邮箱信息，支持中文、英文与双语展示。
+          </p>
+          <div class="chip-row">
+            <div class="chip">无需后端</div>
+            <div class="chip">单文件 HTML</div>
+            <div class="chip">可一键复制 / 导出 JSON</div>
+            <div class="chip">本地历史记录</div>
+            <div class="chip">中英文切换</div>
+          </div>
+          <div class="safe-banner">
+            本站只提供<strong>虚构测试资料</strong>，用于软件开发、QA、教学、产品演示与表单格式验证。
+            不生成真实个人住址或可用于冒充真实身份的信息，不应用于绕过平台规则、欺诈注册、支付欺骗或任何违规用途。
+          </div>
+        </div>
+        <div class="hero-side">
+          <div class="mini-stat"><strong>5+</strong><span>已内置多个常用地区格式模板，可继续扩展新地区。</span></div>
+          <div class="mini-stat"><strong>1 文件</strong><span>一个 HTML 文件即可发布，无数据库、无账号系统、无额外依赖。</span></div>
+          <div class="mini-stat"><strong>本地保存</strong><span>生成历史与常用预设保存在浏览器本地，不上传服务器。</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="layout">
+      <aside>
+        <section class="panel">
+          <h3 class="section-title">生成设置</h3>
+          <p class="section-sub">调整地区、语言、数量与字段。适合正式部署后的日常使用。</p>
+
+          <label for="region">地区</label>
+          <select id="region">
+            <option value="US">美国 United States</option>
+            <option value="AU">澳大利亚 Australia</option>
+            <option value="HK">中国香港 Hong Kong</option>
+            <option value="TW">中国台湾 Taiwan</option>
+            <option value="UK">英国 United Kingdom</option>
+          </select>
+
+          <label for="lang">输出语言</label>
+          <select id="lang">
+            <option value="zh">中文</option>
+            <option value="en">English</option>
+            <option value="both">中英双语</option>
+          </select>
+
+          <label for="count" class="inline-label"><span>生成数量</span><span class="muted-tip">1 - 50</span></label>
+          <input id="count" type="number" min="1" max="50" value="3" />
+
+          <label>包含字段</label>
+          <div class="check-row">
+            <label class="check"><input type="checkbox" id="includeName" checked />测试姓名</label>
+            <label class="check"><input type="checkbox" id="includePhone" checked />测试电话</label>
+            <label class="check"><input type="checkbox" id="includeCompany" checked />测试公司</label>
+            <label class="check"><input type="checkbox" id="includeEmail" checked />测试邮箱</label>
+            <label class="check"><input type="checkbox" id="includeMeta" checked />附加地区与时间戳</label>
+          </div>
+
+          <div class="btn-row">
+            <button class="primary" id="generateBtn">一键生成</button>
+            <button class="secondary" id="copyAllBtn">复制全部</button>
+          </div>
+          <div class="btn-row-3">
+            <button class="ghost" id="exportJsonBtn">导出 JSON</button>
+            <button class="ghost" id="savePresetBtn">保存预设</button>
+            <button class="ghost" id="resetBtn">恢复默认</button>
+          </div>
+        </section>
+
+        <section class="section-card">
+          <div class="topline">
+            <h3 class="section-title" style="margin:0;">常用预设</h3>
+            <button class="mini-btn" id="clearPresetsBtn">清空预设</button>
+          </div>
+          <div class="preset-list" id="presetList"></div>
+        </section>
+      </aside>
+
+      <main>
+        <section class="result-card">
+          <div class="topline">
+            <div>
+              <h3 class="section-title" style="margin:0 0 6px;">生成结果</h3>
+              <div class="section-sub" style="margin:0;">适合复制到表单、接口测试、前端联调或导出给其它系统。</div>
+            </div>
+            <div class="badge-row">
+              <span class="badge badge-ok">安全模式</span>
+              <span class="badge badge-soft">虚构测试数据</span>
+            </div>
+          </div>
+
+          <div class="stats-grid" id="statsGrid">
+            <div class="stat-box"><strong id="statCount">0</strong><span>当前结果条数</span></div>
+            <div class="stat-box"><strong id="statRegion">-</strong><span>当前地区</span></div>
+            <div class="stat-box"><strong id="statLang">-</strong><span>输出语言</span></div>
+            <div class="stat-box"><strong id="statTime">-</strong><span>最近生成时间</span></div>
+          </div>
+
+          <div class="toolbar">
+            <button class="secondary" id="copyJsonBtn">复制 JSON</button>
+            <button class="secondary" id="copyCsvBtn">复制 CSV</button>
+            <button class="secondary" id="downloadTxtBtn">下载 TXT</button>
+            <button class="secondary" id="downloadJsonBtn">下载 JSON</button>
+          </div>
+
+          <div class="output" id="output">
+            <div class="empty">
+              <div>
+                <div style="font-size:22px; font-weight:800; color:#253349; margin-bottom:8px;">还没有生成数据</div>
+                <div style="line-height:1.85;">点击左侧“<strong>一键生成</strong>”开始创建虚构测试地址数据。</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-card">
+          <div class="topline">
+            <h3 class="section-title" style="margin:0;">最近生成记录</h3>
+            <button class="mini-btn" id="clearHistoryBtn">清空记录</button>
+          </div>
+          <div class="history-list" id="historyList"></div>
+        </section>
+
+        <section class="section-card">
+          <h3 class="section-title">部署说明</h3>
+          <div class="history-preview">
+1. 这是一个单文件 HTML 工具，直接保存为 index.html 即可上线。
+2. 可上传到 Netlify、GitHub Pages、Vercel、Cloudflare Pages 或任意静态网站空间。
+3. 无需数据库、无需服务器端脚本、无需安装依赖。
+4. 所有历史记录与预设保存在当前浏览器本地 localStorage 中。
+5. 若换设备或换浏览器，本地记录不会自动同步。
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="footer">
+      Global Address Test Generator Pro · 单文件正式版 · 仅用于虚构测试与教学演示
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap"></div>
+
+  <script>
+    const STORAGE_KEYS = {
+      history: 'agtg_history_v2',
+      presets: 'agtg_presets_v2',
+      contrast: 'agtg_contrast_v2'
+    };
+
+    const data = {
+      US: {
+        zhName: '美国', enName: 'United States', countryZh: '美国', countryEn: 'United States',
+        cities: [
+          { city: 'San Francisco', state: 'CA', zh: '旧金山' },
+          { city: 'Seattle', state: 'WA', zh: '西雅图' },
+          { city: 'Austin', state: 'TX', zh: '奥斯汀' },
+          { city: 'Boston', state: 'MA', zh: '波士顿' },
+          { city: 'Irvine', state: 'CA', zh: '欧文' },
+          { city: 'Miami', state: 'FL', zh: '迈阿密' }
+        ],
+        streets: ['Maple', 'Oak', 'Pine', 'Sunset', 'River', 'Lake', 'Cedar', 'Highland', 'Mission', 'Park'],
+        suffixes: ['St', 'Ave', 'Blvd', 'Dr', 'Ln', 'Way'],
+        postal: () => String(rand(10000, 99999)),
+        phone: () => `+1 555-${rand(100,999)}-${rand(1000,9999)}`,
+        formatEn: (o) => `${o.line1}\n${o.city}, ${o.state} ${o.postal}\n${o.countryEn}`,
+        formatZh: (o) => `${o.countryZh}${o.state}${o.cityZh}${o.line1Zh}\n邮编：${o.postal}`
+      },
+      AU: {
+        zhName: '澳大利亚', enName: 'Australia', countryZh: '澳大利亚', countryEn: 'Australia',
+        cities: [
+          { city: 'Sydney', state: 'NSW', zh: '悉尼' },
+          { city: 'Melbourne', state: 'VIC', zh: '墨尔本' },
+          { city: 'Brisbane', state: 'QLD', zh: '布里斯班' },
+          { city: 'Perth', state: 'WA', zh: '珀斯' },
+          { city: 'Adelaide', state: 'SA', zh: '阿德莱德' }
+        ],
+        streets: ['George', 'King', 'Queen', 'Harbour', 'Bridge', 'Garden', 'Market', 'Victoria', 'River', 'Station'],
+        suffixes: ['St', 'Rd', 'Ave', 'Cres', 'Pde', 'Pl'],
+        postal: () => String(rand(2000, 7999)).padStart(4, '0'),
+        phone: () => `+61 4${rand(10,99)} ${rand(100,999)} ${rand(100,999)}`,
+        formatEn: (o) => `${o.line1}\n${o.city} ${o.state} ${o.postal}\n${o.countryEn}`,
+        formatZh: (o) => `${o.countryZh}${o.state}${o.cityZh}${o.line1Zh}\n邮编：${o.postal}`
+      },
+      HK: {
+        zhName: '香港', enName: 'Hong Kong', countryZh: '中国香港', countryEn: 'Hong Kong',
+        districts: [
+          { en: 'Central', zh: '中环' },
+          { en: 'Wan Chai', zh: '湾仔' },
+          { en: 'Mong Kok', zh: '旺角' },
+          { en: 'Tsuen Wan', zh: '荃湾' },
+          { en: 'Sha Tin', zh: '沙田' },
+          { en: 'Tsim Sha Tsui', zh: '尖沙咀' }
+        ],
+        roads: ['Queen\'s Road', 'Nathan Road', 'Des Voeux Road', 'Hennessy Road', 'Castle Peak Road', 'Canton Road'],
+        buildingWords: ['Centre', 'Tower', 'Plaza', 'Building', 'Mansion'],
+        postal: () => '000000',
+        phone: () => `+852 ${rand(5000,9999)} ${rand(1000,9999)}`,
+        formatEn: (o) => `${o.line1}\n${o.district}, Hong Kong`,
+        formatZh: (o) => `中国香港${o.districtZh}${o.line1Zh}`
+      },
+      TW: {
+        zhName: '台湾', enName: 'Taiwan', countryZh: '中国台湾', countryEn: 'Taiwan',
+        cities: [
+          { city: 'Taipei City', zh: '台北市', area: ['大安区', '中山区', '信义区', '松山区'] },
+          { city: 'New Taipei City', zh: '新北市', area: ['板桥区', '新庄区', '三重区', '中和区'] },
+          { city: 'Taichung City', zh: '台中市', area: ['西屯区', '北屯区', '南屯区', '西区'] },
+          { city: 'Tainan City', zh: '台南市', area: ['东区', '中西区', '永康区', '北区'] },
+          { city: 'Kaohsiung City', zh: '高雄市', area: ['左营区', '苓雅区', '三民区', '前镇区'] }
+        ],
+        roads: ['中山路', '民权路', '和平路', '复兴路', '信义路', '成功路'],
+        postal: () => String(rand(100, 999)),
+        phone: () => `+886 9${rand(100,999)}-${rand(100,999)}-${rand(100,999)}`,
+        formatEn: (o) => `${o.line1}\n${o.area}, ${o.city} ${o.postal}\n${o.countryEn}`,
+        formatZh: (o) => `${o.postal}${o.countryZh}${o.cityZh}${o.area}${o.line1Zh}`
+      },
+      UK: {
+        zhName: '英国', enName: 'United Kingdom', countryZh: '英国', countryEn: 'United Kingdom',
+        cities: [
+          { city: 'London', zh: '伦敦' },
+          { city: 'Manchester', zh: '曼彻斯特' },
+          { city: 'Birmingham', zh: '伯明翰' },
+          { city: 'Bristol', zh: '布里斯托' },
+          { city: 'Leeds', zh: '利兹' }
+        ],
+        streets: ['King', 'Victoria', 'Station', 'Church', 'Mill', 'Park', 'Bridge', 'York'],
+        suffixes: ['Street', 'Road', 'Lane', 'Avenue', 'Close'],
+        postal: () => `${pick(['SW','EC','W','M','B','LS'])}${rand(1,9)} ${rand(1,9)}${pick(['AA','AB','AD','CD','EF','GH'])}`,
+        phone: () => `+44 7${rand(100,999)} ${rand(100000,999999)}`,
+        formatEn: (o) => `${o.line1}\n${o.city}\n${o.postal}\n${o.countryEn}`,
+        formatZh: (o) => `${o.countryZh}${o.cityZh}${o.line1Zh}\n邮编：${o.postal}`
+      }
+    };
+
+    const surnamesZh = ['张','王','李','刘','陈','杨','黄','赵','周','吴','徐','孙','胡','朱'];
+    const givenZh = ['伟','敏','静','磊','涛','婷','洋','晨','琳','凯','悦','欣','宇','杰','宁','凡'];
+    const firstNamesEn = ['Alex','Taylor','Jordan','Morgan','Avery','Riley','Casey','Jamie','Skyler','Evan','Harper','Parker'];
+    const lastNamesEn = ['Smith','Johnson','Lee','Brown','Wong','Taylor','Wilson','Martin','Hall','Clark','Young','Chen'];
+    const companiesEn = ['NorthBridge Labs','BluePeak Trading','Harbor Pixel Studio','Maple Test Systems','Silver Orbit Tech','Everfield Commerce'];
+    const companiesZh = ['北桥测试实验室','蓝峰贸易','港湾像素工作室','枫叶测试系统','银轨科技','恒野商贸'];
+
+    let currentResults = [];
+    let contrastApplied = false;
+    let highContrast = JSON.parse(localStorage.getItem(STORAGE_KEYS.contrast) || 'false');
+
+    const els = {
+      region: document.getElementById('region'),
+      lang: document.getElementById('lang'),
+      count: document.getElementById('count'),
+      includeName: document.getElementById('includeName'),
+      includePhone: document.getElementById('includePhone'),
+      includeCompany: document.getElementById('includeCompany'),
+      includeEmail: document.getElementById('includeEmail'),
+      includeMeta: document.getElementById('includeMeta'),
+      output: document.getElementById('output'),
+      historyList: document.getElementById('historyList'),
+      presetList: document.getElementById('presetList'),
+      statCount: document.getElementById('statCount'),
+      statRegion: document.getElementById('statRegion'),
+      statLang: document.getElementById('statLang'),
+      statTime: document.getElementById('statTime'),
+      toastWrap: document.getElementById('toastWrap')
+    };
+
+    document.getElementById('generateBtn').addEventListener('click', generate);
+    document.getElementById('copyAllBtn').addEventListener('click', copyAll);
+    document.getElementById('exportJsonBtn').addEventListener('click', downloadCurrentJson);
+    document.getElementById('savePresetBtn').addEventListener('click', savePreset);
+    document.getElementById('resetBtn').addEventListener('click', resetOptions);
+    document.getElementById('clearHistoryBtn').addEventListener('click', clearHistory);
+    document.getElementById('clearPresetsBtn').addEventListener('click', clearPresets);
+    document.getElementById('copyJsonBtn').addEventListener('click', copyJson);
+    document.getElementById('copyCsvBtn').addEventListener('click', copyCsv);
+    document.getElementById('downloadTxtBtn').addEventListener('click', downloadTxt);
+    document.getElementById('downloadJsonBtn').addEventListener('click', downloadCurrentJson);
+    document.getElementById('demoBtn').addEventListener('click', loadDemoConfig);
+    document.getElementById('themeBtn').addEventListener('click', toggleContrast);
+
+    function rand(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function pick(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function chooseText(mode, zh, en) {
+      if (mode === 'zh') return zh;
+      if (mode === 'en') return en;
+      return `${zh} / ${en}`;
+    }
+
+    function randomName(langMode) {
+      const zh = pick(surnamesZh) + pick(givenZh) + (Math.random() > 0.5 ? pick(givenZh) : '');
+      const en = `${pick(firstNamesEn)} ${pick(lastNamesEn)}`;
+      return chooseText(langMode, zh, en);
+    }
+
+    function randomCompany(langMode) {
+      return chooseText(langMode, pick(companiesZh), pick(companiesEn));
+    }
+
+    function randomEmail() {
+      const left = pick(['demo','test','sample','qa','dev','user']) + rand(10,9999);
+      const domain = pick(['example.com','testmail.dev','samplebox.net','mockmail.app']);
+      return `${left}@${domain}`;
+    }
+
+    function currentConfig() {
+      return {
+        region: els.region.value,
+        lang: els.lang.value,
+        count: Math.max(1, Math.min(50, Number(els.count.value) || 1)),
+        includeName: els.includeName.checked,
+        includePhone: els.includePhone.checked,
+        includeCompany: els.includeCompany.checked,
+        includeEmail: els.includeEmail.checked,
+        includeMeta: els.includeMeta.checked
+      };
+    }
+
+    function buildAddress(region, langMode) {
+      const cfg = data[region];
+      const base = { region, countryZh: cfg.countryZh, countryEn: cfg.countryEn };
+
+      if (region === 'US' || region === 'AU' || region === 'UK') {
+        const cityObj = pick(cfg.cities);
+        const no = rand(10, 9999);
+        const street = pick(cfg.streets);
+        const suffix = pick(cfg.suffixes);
+        base.city = cityObj.city;
+        base.cityZh = cityObj.zh;
+        base.state = cityObj.state || '';
+        base.postal = cfg.postal();
+        base.line1 = `${no} ${street} ${suffix}`;
+        base.line1Zh = `${street}${suffix}${no}号`;
+      }
+
+      if (region === 'HK') {
+        const d = pick(cfg.districts);
+        const road = pick(cfg.roads);
+        const bno = rand(1, 99);
+        const floor = rand(3, 28);
+        const room = rand(1, 12);
+        const tower = pick(cfg.buildingWords);
+        base.district = d.en;
+        base.districtZh = d.zh;
+        base.postal = cfg.postal();
+        base.line1 = `Flat ${room}, ${floor}/F, ${bno} ${road} ${tower}`;
+        base.line1Zh = `${road}${bno}号${tower}${floor}楼${room}室`;
+      }
+
+      if (region === 'TW') {
+        const c = pick(cfg.cities);
+        const area = pick(c.area);
+        const road = pick(cfg.roads);
+        const sec = rand(1, 4);
+        const lane = rand(1, 200);
+        const alley = rand(1, 60);
+        const no = rand(1, 300);
+        const floor = rand(1, 20);
+        base.city = c.city;
+        base.cityZh = c.zh;
+        base.area = area;
+        base.postal = cfg.postal();
+        base.line1 = `Sec. ${sec}, ${road.replace('路',' Rd.')}, Ln. ${lane}, Aly. ${alley}, No. ${no}, ${floor}F`;
+        base.line1Zh = `${road}${sec}段${lane}巷${alley}弄${no}号${floor}楼`;
+      }
+
+      base.phone = cfg.phone();
+      base.addressZh = cfg.formatZh(base);
+      base.addressEn = cfg.formatEn(base);
+      base.address = chooseText(langMode, base.addressZh, base.addressEn);
+      return base;
+    }
+
+    function generate() {
+      const cfg = currentConfig();
+      const regionMeta = data[cfg.region];
+      currentResults = [];
+
+      for (let i = 0; i < cfg.count; i++) {
+        const addr = buildAddress(cfg.region, cfg.lang);
+        const item = {
+          region_code: cfg.region,
+          region: chooseText(cfg.lang, regionMeta.zhName, regionMeta.enName),
+          address: addr.address,
+          postal_code: addr.postal || ''
+        };
+
+        if (cfg.includeName) item.name = randomName(cfg.lang);
+        if (cfg.includePhone) item.phone = addr.phone;
+        if (cfg.includeCompany) item.company = randomCompany(cfg.lang);
+        if (cfg.includeEmail) item.email = randomEmail();
+        if (cfg.includeMeta) {
+          item.generated_at = new Date().toLocaleString();
+          item.note = chooseText(
+            cfg.lang,
+            '虚构测试数据，仅用于开发、QA、教学与演示。',
+            'Fictional test data for development, QA, education, and demos only.'
+          );
+        }
+        currentResults.push(item);
+      }
+
+      renderResults();
+      updateStats();
+      saveHistory(currentResults, cfg);
+      renderHistory();
+      showToast(`已生成 ${currentResults.length} 条测试数据`);
+    }
+
+    function renderResults() {
+      if (!currentResults.length) {
+        els.output.innerHTML = `
+          <div class="empty">
+            <div>
+              <div style="font-size:22px; font-weight:800; color:#253349; margin-bottom:8px;">还没有生成数据</div>
+              <div style="line-height:1.85;">点击左侧“<strong>一键生成</strong>”开始创建虚构测试地址数据。</div>
+            </div>
+          </div>`;
+        return;
+      }
+
+      els.output.innerHTML = '';
+      currentResults.forEach((entry, index) => {
+        const card = document.createElement('div');
+        card.className = 'entry';
+
+        const head = document.createElement('div');
+        head.className = 'entry-head';
+        head.innerHTML = `
+          <div class="entry-title">
+            <span class="dot"></span>
+            <span>测试数据 #${index + 1}</span>
+            <span class="badge badge-soft" style="padding:6px 10px; font-size:11px;">${entry.region}</span>
+          </div>
+        `;
+
+        const actions = document.createElement('div');
+        actions.className = 'entry-actions';
+        actions.appendChild(makeMiniButton('复制', () => copyText(objectToPrettyText(entry), '已复制该条数据')));
+        actions.appendChild(makeMiniButton('复制 JSON', () => copyText(JSON.stringify(entry, null, 2), '已复制该条 JSON')));
+        head.appendChild(actions);
+
+        const body = document.createElement('div');
+        body.className = 'entry-body';
+        const grid = document.createElement('div');
+        grid.className = 'field-grid';
+
+        Object.entries(entry).forEach(([key, value]) => {
+          const field = document.createElement('div');
+          field.className = (key === 'address' || key === 'note') ? 'field wide' : 'field';
+          field.innerHTML = `
+            <div class="field-name">${escapeHtml(key)}</div>
+            <div class="field-value">${escapeHtml(String(value || ''))}</div>
+          `;
+          grid.appendChild(field);
+        });
+
+        body.appendChild(grid);
+        card.appendChild(head);
+        card.appendChild(body);
+        els.output.appendChild(card);
+      });
+    }
+
+    function makeMiniButton(text, onClick) {
+      const btn = document.createElement('button');
+      btn.className = 'mini-btn';
+      btn.textContent = text;
+      btn.addEventListener('click', onClick);
+      return btn;
+    }
+
+    function updateStats() {
+      const cfg = currentConfig();
+      els.statCount.textContent = String(currentResults.length);
+      els.statRegion.textContent = chooseText(cfg.lang, data[cfg.region].zhName, data[cfg.region].enName);
+      els.statLang.textContent = cfg.lang === 'zh' ? '中文' : cfg.lang === 'en' ? 'English' : '双语';
+      els.statTime.textContent = currentResults.length ? new Date().toLocaleTimeString() : '-';
+    }
+
+    function objectToPrettyText(obj) {
+      return Object.entries(obj).map(([k, v]) => `${k}: ${v}`).join('\n');
+    }
+
+    async function copyText(text, okText) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(okText || '已复制');
+      } catch (err) {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      showToast('已复制');
+    }
+
+    function copyAll() {
+      if (!currentResults.length) return showToast('请先生成数据');
+      copyText(currentResults.map(objectToPrettyText).join('\n\n----------------\n\n'), '已复制全部内容');
+    }
+
+    function copyJson() {
+      if (!currentResults.length) return showToast('请先生成数据');
+      copyText(JSON.stringify(currentResults, null, 2), '已复制 JSON');
+    }
+
+    function copyCsv() {
+      if (!currentResults.length) return showToast('请先生成数据');
+      const csv = arrayToCsv(currentResults);
+      copyText(csv, '已复制 CSV');
+    }
+
+    function arrayToCsv(rows) {
+      const headers = [...new Set(rows.flatMap(obj => Object.keys(obj)))];
+      const esc = (value) => {
+        const s = String(value ?? '');
+        if (/[",\n]/.test(s)) return `"${s.replace(/"/g, '""')}"`;
+        return s;
+      };
+      const lines = [headers.join(',')];
+      rows.forEach(row => lines.push(headers.map(h => esc(row[h])).join(',')));
+      return lines.join('\n');
+    }
+
+    function downloadBlob(filename, content, type) {
+      const blob = new Blob([content], { type });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function downloadCurrentJson() {
+      if (!currentResults.length) return showToast('请先生成数据');
+      downloadBlob('address-test-data.json', JSON.stringify(currentResults, null, 2), 'application/json;charset=utf-8');
+      showToast('JSON 文件已下载');
+    }
+
+    function downloadTxt() {
+      if (!currentResults.length) return showToast('请先生成数据');
+      const txt = currentResults.map(objectToPrettyText).join('\n\n----------------\n\n');
+      downloadBlob('address-test-data.txt', txt, 'text/plain;charset=utf-8');
+      showToast('TXT 文件已下载');
+    }
+
+    function saveHistory(results, cfg) {
+      const history = JSON.parse(localStorage.getItem(STORAGE_KEYS.history) || '[]');
+      const item = {
+        time: new Date().toLocaleString(),
+        count: results.length,
+        region: chooseText(cfg.lang, data[cfg.region].zhName, data[cfg.region].enName),
+        lang: cfg.lang,
+        preview: results[0] ? objectToPrettyText(results[0]).slice(0, 220) : ''
+      };
+      history.unshift(item);
+      localStorage.setItem(STORAGE_KEYS.history, JSON.stringify(history.slice(0, 10)));
+    }
+
+    function renderHistory() {
+      const history = JSON.parse(localStorage.getItem(STORAGE_KEYS.history) || '[]');
+      els.historyList.innerHTML = '';
+      if (!history.length) {
+        els.historyList.innerHTML = '<div class="history-item"><div class="history-preview">暂无记录</div></div>';
+        return;
+      }
+      history.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'history-item';
+        div.innerHTML = `
+          <div class="history-top">
+            <div class="history-time">${escapeHtml(item.time)}</div>
+            <div class="badge badge-soft" style="padding:6px 10px; font-size:11px;">${escapeHtml(item.region)} · ${item.count} 条</div>
+          </div>
+          <div class="history-preview">${escapeHtml(item.preview)}</div>
+        `;
+        els.historyList.appendChild(div);
+      });
+    }
+
+    function clearHistory() {
+      localStorage.removeItem(STORAGE_KEYS.history);
+      renderHistory();
+      showToast('已清空历史记录');
+    }
+
+    function savePreset() {
+      const presets = JSON.parse(localStorage.getItem(STORAGE_KEYS.presets) || '[]');
+      const cfg = currentConfig();
+      const preset = {
+        id: Date.now(),
+        name: `${chooseText(cfg.lang, data[cfg.region].zhName, data[cfg.region].enName)} · ${cfg.count}条`,
+        desc: `语言=${cfg.lang}，姓名=${cfg.includeName ? '开' : '关'}，电话=${cfg.includePhone ? '开' : '关'}，公司=${cfg.includeCompany ? '开' : '关'}，邮箱=${cfg.includeEmail ? '开' : '关'}`,
+        config: cfg
+      };
+      presets.unshift(preset);
+      localStorage.setItem(STORAGE_KEYS.presets, JSON.stringify(presets.slice(0, 8)));
+      renderPresets();
+      showToast('预设已保存');
+    }
+
+    function renderPresets() {
+      const presets = JSON.parse(localStorage.getItem(STORAGE_KEYS.presets) || '[]');
+      els.presetList.innerHTML = '';
+      if (!presets.length) {
+        els.presetList.innerHTML = '<div class="preset-item"><div class="preset-desc">暂无预设，可先设置选项后点击“保存预设”。</div></div>';
+        return;
+      }
+      presets.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'preset-item';
+        const top = document.createElement('div');
+        top.className = 'preset-top';
+        top.innerHTML = `<div class="preset-name">${escapeHtml(item.name)}</div>`;
+        const actions = document.createElement('div');
+        actions.style.display = 'flex';
+        actions.style.gap = '8px';
+        actions.appendChild(makeMiniButton('应用', () => applyPreset(item.config)));
+        actions.appendChild(makeMiniButton('删除', () => deletePreset(item.id)));
+        top.appendChild(actions);
+        div.appendChild(top);
+        const desc = document.createElement('div');
+        desc.className = 'preset-desc';
+        desc.textContent = item.desc;
+        div.appendChild(desc);
+        els.presetList.appendChild(div);
+      });
+    }
+
+    function applyPreset(cfg) {
+      els.region.value = cfg.region;
+      els.lang.value = cfg.lang;
+      els.count.value = cfg.count;
+      els.includeName.checked = cfg.includeName;
+      els.includePhone.checked = cfg.includePhone;
+      els.includeCompany.checked = cfg.includeCompany;
+      els.includeEmail.checked = cfg.includeEmail;
+      els.includeMeta.checked = cfg.includeMeta;
+      showToast('预设已应用');
+    }
+
+    function deletePreset(id) {
+      const presets = JSON.parse(localStorage.getItem(STORAGE_KEYS.presets) || '[]');
+      localStorage.setItem(STORAGE_KEYS.presets, JSON.stringify(presets.filter(p => p.id !== id)));
+      renderPresets();
+      showToast('预设已删除');
+    }
+
+    function clearPresets() {
+      localStorage.removeItem(STORAGE_KEYS.presets);
+      renderPresets();
+      showToast('已清空预设');
+    }
+
+    function resetOptions() {
+      els.region.value = 'US';
+      els.lang.value = 'zh';
+      els.count.value = 3;
+      els.includeName.checked = true;
+      els.includePhone.checked = true;
+      els.includeCompany.checked = true;
+      els.includeEmail.checked = true;
+      els.includeMeta.checked = true;
+      showToast('已恢复默认设置');
+    }
+
+    function loadDemoConfig() {
+      els.region.value = 'HK';
+      els.lang.value = 'both';
+      els.count.value = 5;
+      els.includeName.checked = true;
+      els.includePhone.checked = true;
+      els.includeCompany.checked = true;
+      els.includeEmail.checked = true;
+      els.includeMeta.checked = true;
+      showToast('已载入演示配置');
+      generate();
+    }
+
+    function escapeHtml(text) {
+      return String(text)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(message) {
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.textContent = message;
+      els.toastWrap.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+      }, 1800);
+      setTimeout(() => toast.remove(), 2200);
+    }
+
+    function applyContrast(on) {
+      if (on && !contrastApplied) {
+        document.documentElement.style.setProperty('--bg', '#eef4ff');
+        document.documentElement.style.setProperty('--bg2', '#e6eefb');
+        document.documentElement.style.setProperty('--card', 'rgba(255,255,255,0.98)');
+        document.documentElement.style.setProperty('--text', '#0f172a');
+        document.documentElement.style.setProperty('--line', '#c9d6e9');
+        document.documentElement.style.setProperty('--line-strong', '#a9bdd9');
+        contrastApplied = true;
+      } else if (!on && contrastApplied) {
+        document.documentElement.style.removeProperty('--bg');
+        document.documentElement.style.removeProperty('--bg2');
+        document.documentElement.style.removeProperty('--card');
+        document.documentElement.style.removeProperty('--text');
+        document.documentElement.style.removeProperty('--line');
+        document.documentElement.style.removeProperty('--line-strong');
+        contrastApplied = false;
+      }
+    }
+
+    function toggleContrast() {
+      highContrast = !highContrast;
+      localStorage.setItem(STORAGE_KEYS.contrast, JSON.stringify(highContrast));
+      applyContrast(highContrast);
+      showToast(highContrast ? '已切换为高对比模式' : '已恢复默认视觉模式');
+    }
+
+    applyContrast(highContrast);
+    renderHistory();
+    renderPresets();
+    updateStats();
+    loadDemoConfig();
+  </script>
+</body>
+</html>
